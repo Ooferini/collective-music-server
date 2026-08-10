@@ -23,4 +23,5 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
-/music/josef/*
+# any music in your music path
+./api/music/*

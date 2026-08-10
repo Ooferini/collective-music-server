@@ -11,9 +11,9 @@ var logger = require('morgan');
 
 // routers here
 var indexRouter = require('./routes/index');
-var songFileRouter = require('./routes/songFile');
 var catalogRouter = require('./routes/catalog');
 var uploadRouter = require('./routes/upload');
+var deleteRouter = require('./routes/delete');
 
 var app = express();
 
@@ -34,9 +34,9 @@ app.use(fileUpload());
 
 //routers here again
 app.use('/', indexRouter);
-app.use('/songFile', songFileRouter);
 app.use('/catalog', catalogRouter);
 app.use('/upload', uploadRouter);
+app.use('/delete', deleteRouter);
 
 // catch 404 and forward to error handler
 app.use(function (req, res, next) {
