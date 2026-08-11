@@ -23,7 +23,7 @@ router.post('/', async (req, res) => {
       onSuccess: function (tag) {
         formattedAlbum = toKebabCase(tag.tags.album);
         album = tag.tags.album;
-        console.log(formattedAlbum);
+        console.log('creating directory for: ' + formattedAlbum);
         artist = tag.tags.artist;
         fs.mkdir(
           `./public/music/josef/${formattedAlbum}`,
@@ -69,7 +69,7 @@ const uploadSongs = async (songs) => {
               path: formattedAlbum,
               tracks: songNameArr,
             };
-            console.log('new album: ' + newEntry);
+            console.log('new album: ' + JSON.stringify(newEntry));
             data.albums.push(newEntry);
             fs.writeFileSync(filename, JSON.stringify(data));
             songNameArr.length = 0;
@@ -89,10 +89,5 @@ const toKebabCase = (string) =>
     .replace(/([a-z])([A-Z])/g, '$1-$2')
     .replace(/[\s_]+/g, '-')
     .toLowerCase();
-
-// const updateFile = (newName) => {
-//   data.name = newName;
-//   fs.writeFileSync(filename, JSON.stringify(data));
-// };
 
 module.exports = router;
